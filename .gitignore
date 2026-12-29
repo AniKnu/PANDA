@@ -1,0 +1,56 @@
+# Data (never commit images, masks or patient data)
+data/
+*.nii
+*.nii.gz
+*.dcm
+*.mha
+*.mhd
+*.nrrd
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.tar
+*.tar.gz
+*.zip
+
+# Model checkpoints and weights
+runs/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+
+# Results, figures and logs
+results/
+outputs/
+calibration*.json
+*.log
+*.out
+*.err
+*.o[0-9]*
+wandb/
+lightning_logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+*.token
+hf_token*
+
+# OS / editor
+.DS_Store
+._*
+.idea/
+.vscode/
