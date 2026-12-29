@@ -272,20 +272,6 @@ Every script lists all its options with `--help`.
 
 ---
 
-## Notes for using Panda on your own data
-
-* **Healthy means healthy.** Training data should contain no pathologies, major artefacts or devices. Anything present during training is learned as "normal".
-* **Keep preprocessing identical.** Use the same crop, resolution and normalisation for training, calibration, test and deployment. Panda operates on features, so it tolerates intensity differences between scanners. Geometry (field of view, crop size, slice orientation) matters much more.
-* **Calibrate on healthy data from the target setting.** `τ_ref` and `τ_slice` define the operating point. Recalibrate when the scanner, protocol or population changes. A held-out healthy set is the cleanest choice; the paper used the healthy training volumes. Higher percentiles give fewer false alarms and lower sensitivity.
-* **The validation loss is not a good model-selection criterion.** In the paper it hardly correlated with detection performance (Spearman ρ = 0.094). If you tune hyperparameters on labelled data, report it.
-* **Small lesions.** A ViT/16 encoder at 224 × 224 gives a 14 × 14 token grid. Lesions much smaller than one patch (about 7 × 7 px on a 96 × 96 crop) may be missed. Tighter crops around the organ of interest help.
-* **Backbone trade-off.** ViT-S/16 (`--dino_name facebook/dinov3-vits16-pretrain-lvd1689m`) is about twice as fast with somewhat lower AUROC.
-* **Small datasets.** Each split needs at least `--batch_size` slices. Lower `--batch_size` for very small datasets.
-* **Memory.** All training slices are cached in RAM. Use `--cache_in_fp16` for large datasets.
-* **Display orientation.** The PNG panels show the transposed NIfTI array (x along columns). Your viewer may show the slices flipped or rotated.
-
----
-
 ## Repository structure
 
 ```
